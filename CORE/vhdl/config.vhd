@@ -64,7 +64,7 @@ type WHS_RECORD_ARRAY_TYPE is array (0 to WHS_RECORDS - 1) of WHS_RECORD_TYPE;
 
 constant SCR_WELCOME : string :=
 
-   " Atari 7800 for MEGA65 Version 0.3\n\n" &
+   " Atari 7800 for MEGA65 Version 1.0\n\n" &
 
    " MiSTer core by Jamie Blanks\n" &
    " (Atari7800_MiSTer)\n\n" &
@@ -86,7 +86,7 @@ constant SCR_WELCOME : string :=
 
 constant HELP_1 : string :=
 
-   "\n Atari 7800 for MEGA65 Version 0.3\n\n" &
+   "\n Atari 7800 for MEGA65 Version 1.0\n\n" &
 
    " Plays 7800 and 2600 cartridges.\n" &
    " Load one with 'Cartridge' (folder\n" &
@@ -204,7 +204,7 @@ constant SEL_CORENAME      : std_logic_vector(15 downto 0) := x"0200";
 
 -- START YOUR CONFIGURATION BELOW THIS LINE
 
-constant CORENAME          : string := "ATARI 7800 FOR MEGA65 V0.3";
+constant CORENAME          : string := "ATARI 7800 FOR MEGA65 V1.0";
 
 --------------------------------------------------------------------------------------------------------------------
 -- "Help" menu / Options menu  (Selectors 0x0300 .. 0x0312): DO NOT TOUCH

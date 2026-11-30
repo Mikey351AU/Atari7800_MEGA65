@@ -2,8 +2,8 @@ Atari 7800 for MEGA65
 =====================
 
 A port of the MiSTer Atari 7800 core
-([Atari7800_MiSTer](https://github.com/MiSTer-devel/Atari7800_MiSTer) by Jamie Blanks, MIT
-license) to the MEGA65, built on the [MiSTer2MEGA65](https://github.com/sy2002/MiSTer2MEGA65)
+([Atari7800_MiSTer](https://github.com/MiSTer-devel/Atari7800_MiSTer) by Jamie Blanks, CC BY-NC
+4.0 license) to the MEGA65, built on the [MiSTer2MEGA65](https://github.com/sy2002/MiSTer2MEGA65)
 framework (by sy2002 and MJoergen). The original framework README is in `M2M-README.md`.
 
 It plays **7800 and 2600 cartridges** (the 7800 contains a 2600; the MiSTer core models both).
@@ -15,6 +15,10 @@ Pitfall, Berzerk and Missile Command work. See "Build status" and "MiSTer source
 V0.3 = V0.2 plus a fix in the QNICE FAT32 library for the file browser error "SD Card: Unknown
 error while trying to browse. Error code: 2704" (see "QNICE FAT32 fix" below). **V0.3 works on
 the R6** (confirmed by the user 2026-11-22): the `NTSCVideo` folder that crashed V0.2 now browses.
+
+**V1.0** (2026-11-30) = V0.3 with only the version number changed (menu, help screen, `.cor`
+header). V0.3 was published on 2026-11-22 and no problems were reported, so the user declared it
+1.0.
 
 QNICE FAT32 fix (V0.3)
 ----------------------
@@ -64,9 +68,9 @@ So the corruption most likely comes from the unreleased upstream code. The HEAD 
 Build status
 ------------
 
-V0.3, built 2026-11-22 for the **MEGA65 R6** with Vivado 2022.2 (same core as V0.2 plus the
-QNICE FAT32 fix; the numbers below are unchanged from V0.2) (`release/a7800_r6.cor`, made with
-mega65-tools `bit2core`: magic `MEGA65BITSTREAM0`, name `Atari7800`, version `V0.3`, target
+V1.0, built 2026-11-30 for the **MEGA65 R6** with Vivado 2022.2 (same core as V0.3, only the
+version text changed; timing numbers identical to V0.2/V0.3) (`release/a7800_r6.cor`, made with
+mega65-tools `bit2core`: magic `MEGA65BITSTREAM0`, name `Atari7800`, version `V1.0`, target
 `mega65r6`, model id 0x06, CRC32 set):
 * `impl_1 status: write_bitstream Complete!`, "All user specified timing constraints are met".
   WNS +0.208 ns is in the framework's HyperRAM interface (`hr_rwds`); main_clk +33.4 ns,
@@ -74,7 +78,7 @@ mega65-tools `bit2core`: magic `MEGA65BITSTREAM0`, name `Atari7800`, version `V0
 * No critical warnings in synthesis or implementation; all 10 `$readmemh` init files read
   successfully; no block RAM demoted to LUTs.
 * Block RAM 240 of 365 tiles (66%), LUTs 21%, DSP 62.
-* **R3/R3A:** V0.3 built 2026-11-23 (`release/a7800_r3.cor`, target `mega65r3`, model id 0x03):
+* **R3/R3A:** V1.0 built 2026-11-30 (`release/a7800_r3.cor`, target `mega65r3`, model id 0x03):
   timing met (WNS +0.377 ns), no critical warnings, 240/365 BRAM tiles. **Not tested on
   hardware.**
 * Tested on a MEGA65 R6 (see Status). R4/R5 not built. No virtual drives, so the M2M V2.0.1
@@ -189,7 +193,7 @@ Installing
 
 1. Create the folder `/atari7800` on the SD card for your cartridges (7800 games with A78 header,
    2600 games as `.a26`/`.bin`, up to 512 KB).
-2. Copy `sdcard/atari7800/a78cfg` there too, so the menu settings are saved. **V0.2/V0.3 have a
+2. Copy `sdcard/atari7800/a78cfg` there too, so the menu settings are saved. **V0.2 and later have a
    different menu size than V0.1 (103 instead of 105 bytes): replace the old file.**
 3. Flash `release/a7800_r6.cor` with the MEGA65 core menu.
 
@@ -217,5 +221,6 @@ Known limitations / TODO
 License
 -------
 
-GPL v3 (MiSTer2MEGA65 port), the MiSTer core sources keep their original licenses (MIT, jt51 and
-the POKEY/T65 VHDL: see the file headers).
+GPL v3 (MiSTer2MEGA65 framework and the port's own glue). The MiSTer Atari7800 core sources keep
+their own license, Creative Commons Attribution-NonCommercial 4.0 (`CORE/Atari7800_MiSTer/LICENSE`:
+no commercial use); jt51 and the POKEY/T65 VHDL keep theirs (see the file headers). See `AUTHORS`.
